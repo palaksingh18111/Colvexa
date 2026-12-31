@@ -1,0 +1,29 @@
+[
+  {
+    "id": "notebook-a4",
+    "name": "A4 Ruled Notebook (200 Pages)",
+    "category": "Notebooks",
+    "price": 80,
+    "currency": "INR",
+    "inStock": true,
+    "image": ""
+  },
+  {
+    "id": "gel-pen-pack",
+    "name": "Blue Gel Pen Pack (5 pcs)",
+    "category": "Pens",
+    "price": 50,
+    "currency": "INR",
+    "inStock": true,
+    "image": ""
+  },
+  {
+    "id": "exam-pad",
+    "name": "Clipboard / Exam Pad",
+    "category": "Essentials",
+    "price": 120,
+    "currency": "INR",
+    "inStock": true,
+    "image": ""
+  }
+]

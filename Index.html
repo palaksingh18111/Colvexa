@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COLVEXA | Your College Companion</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f6f4fc;
+      color: #262235;
+      padding-bottom: 48px;
+    }
+    .hero {
+      text-align: center;
+      padding: 36px 20px 28px;
+      background: linear-gradient(180deg, #eae4fb 0%, #f6f4fc 100%);
+    }
+    .badge {
+      display: inline-block;
+      background: #dfd7f9;
+      color: #5b46c6;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 36px; line-height: 1.15; margin-bottom: 12px; }
+    .hero h1 span { color: #6752d4; }
+    .hero p { color: #6f6a82; font-size: 16px; max-width: 380px; margin: 0 auto 20px; }
+    .btn-primary {
+      background: #6752d4; color: #fff; border: none;
+      padding: 12px 24px; border-radius: 10px; font-size: 16px; font-weight: 600;
+      cursor: pointer;
+    }
+    .wrap { max-width: 520px; margin: 20px auto; padding: 0 18px; }
+    .search-box {
+      background: #fff; border: 1px solid #dcd6f2; border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+      box-shadow: 0 3px 10px rgba(38, 34, 53, 0.04);
+    }
+    .search-input-row {
+      width: 100%; display: flex; align-items: center; gap: 8px;
+      background: #f8f7ff; border: 1px solid #e6e1f7; border-radius: 10px; padding: 8px 12px;
+    }
+    .search-input-row input {
+      width: 100%; border: none; outline: none; font-size: 16px; background: transparent;
+      color: #262235;
+    }
+    .btn-search {
+      background: #6752d4; color: #fff; border: none; border-radius: 8px;
+      padding: 9px 24px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .section-head { text-align: center; margin-bottom: 14px; }
+    .section-head h2 { font-size: 24px; }
+    .section-head p { color: #6f6a82; font-size: 15px; }
+    .card {
+      background: #ebe6fa; border-radius: 16px; padding: 18px; margin-bottom: 12px;
+    }
+    .card h3 { font-size: 20px; margin-bottom: 8px; }
+    .card-meta { color: #5b5570; font-size: 13px; margin-bottom: 12px; }
+    .btn-view {
+      background: #6752d4; color: #fff; border: none; border-radius: 8px;
+      padding: 9px 18px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .resource-card {
+      background: #fff; border: 1px solid #ece8f8; border-radius: 16px;
+      padding: 18px; margin-bottom: 12px; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(38, 34, 53, 0.04);
+    }
+    .resource-card p { color: #6f6a82; font-size: 15px; margin-top: 4px; }
+    .why-box {
+      background: #fff; border: 1px solid #ece8f8; border-radius: 16px;
+      padding: 18px; color: #5b5570; font-size: 15px;
+    }
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      align-items: center; justify-content: center; padding: 18px; z-index: 100;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 420px; border-radius: 16px;
+      padding: 20px; position: relative; max-height: 85vh; overflow-y: auto;
+    }
+    .close-btn {
+      position: absolute; top: 10px; right: 14px; background: none; border: none;
+      font-size: 28px; color: #6f6a82; cursor: pointer;
+    }
+    .topic-list { list-style: none; margin-top: 12px; }
+    .topic-list li { margin-bottom: 8px; }
+    .topic-btn {
+      width: 100%; text-align: left; background: #f6f4fc;
+      border: 1px solid #e4def7; border-radius: 10px; padding: 12px 14px;
+      font-family: inherit; font-size: 15px; color: #262235; cursor: pointer;
+    }
+    .topic-btn:hover { background: #ebe6fa; }
+    .book-boxes {
+      display: flex; flex-direction: column; gap: 10px; margin-top: 12px;
+    }
+    .book-box {
+      width: 100%; background: #ebe6fa; border: 1px solid #d7cff4;
+      border-radius: 12px; padding: 14px 16px; text-align: left;
+      font-family: inherit; font-size: 16px; font-weight: 700; color: #262235;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .book-box:hover { background: #dfd7f9; }
+    .book-item {
+      background: #f8f7ff; border: 1px solid #e4def7; border-radius: 10px;
+      padding: 12px 14px; font-size: 14px; color: #3c3650;
+    }
+    .back-btn {
+      background: #ebe6fa; color: #5b46c6; border: none; border-radius: 8px;
+      padding: 7px 14px; font-size: 14px; font-weight: 600; margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .days-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px; margin-top: 10px;
+    }
+    .day-box {
+      width: 100%; background: #f6f4fc; border: 1px solid #dcd6f2;
+      border-radius: 10px; padding: 11px 12px; text-align: left;
+      font-family: inherit; font-size: 14px; font-weight: 600; color: #262235;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .day-box.active-day {
+      background: #6752d4; color: #fff; border-color: #6752d4;
+    }
+    .day-panel {
+      margin-top: 14px; padding: 14px; border-radius: 12px;
+      background: #f8f7ff; border: 1px solid #e4def7;
+    }
+    .day-panel p { font-size: 14px; color: #4c4660; margin-bottom: 10px; line-height: 1.45; }
+    .btn-done {
+      background: #5b46c6; color: #fff; border: none; border-radius: 8px;
+      padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    @media (min-width: 640px) {
+      .wrap { max-width: 720px; }
+      #notesCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      #notesCards .card { margin-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">✦ Your College Companion</div>
+    <h1>College Life,<br /><span>Made Simpler.</span></h1>
+    <p>Your everyday college destination. Find class notes, discover useful books, explore stationery and stay organised throughout your academic journey.</p>
+    <button class="btn-primary" type="button" id="exploreBtn">Explore Notes →</button>
+  </header>
+
+  <div class="wrap">
+    <form class="search-box" id="searchForm">
+      <div class="search-input-row">
+        <span>🔍</span>
+        <input id="searchInput" type="search" placeholder="Search notes, modules, books, subjects..." autocomplete="off" />
+      </div>
+      <button class="btn-search" type="submit">Search Notes</button>
+    </form>
+  </div>
+
+  <section class="wrap" id="notesSection">
+    <div class="section-head">
+      <h2>📚 COLVEXA Notes</h2>
+      <p>Find your college notes in one place.</p>
+    </div>
+    <div id="notesCards">
+      <article class="card" data-subject="Mathematics">
+        <h3>Mathematics</h3>
+        <div class="card-meta">4 Modules · 10-Day Plans</div>
+        <button class="btn-view" type="button">View Notes</button>
+      </article>
+      <article class="card" data-subject="Physics">
+        <h3>Physics</h3>
+        <div class="card-meta">5 Modules · 10-Day Plans</div>
+        <button class="btn-view" type="button">View Notes</button>
+      </article>
+      <article class="card" data-subject="Chemistry">
+        <h3>Chemistry</h3>
+        <div class="card-meta">5 Modules · 10-Day Plans</div>
+        <button class="btn-view" type="button">View Notes</button>
+      </article>
+      <article class="card" data-subject="Basic Electrical Engineering">
+        <h3>Basic Electrical Engineering</h3>
+        <div class="card-meta">6 Modules · 10-Day Plans</div>
+        <button class="btn-view" type="button">View Notes</button>
+      </article>
+      <article class="card" data-subject="English">
+        <h3>English</h3>
+        <div class="card-meta">3 Modules · 10-Day Plans</div>
+        <button class="btn-view" type="button">View Notes</button>
+      </article>
+    </div>
+    <p id="noResults" style="display:none; text-align:center; color:#6f6a82; margin-top:14px;">
+      No matching subject or module found.
+    </p>
+  </section>
+
+  <section class="wrap" id="resourcesSection">
+    <div class="section-head">
+      <h2>Explore Resources</h2>
+      <p>Everything you need for your college journey.</p>
+    </div>
+    <div class="resource-card" data-res="Class Notes">
+      <h3>📝 Class Notes</h3>
+      <p>Access daily lecture notes, subject-wise notes and PDFs.</p>
+    </div>
+    <div class="resource-card" data-res="College Books">
+      <h3>📖 College Books</h3>
+      <p>Discover textbooks, reference books and used books.</p>
+    </div>
+    <div class="resource-card" data-res="Stationery">
+      <h3>✏️ Stationery</h3>
+      <p>Explore notebooks, pens, files and other study essentials.</p>
+    </div>
+    <div class="resource-card" data-res="Study Resources">
+      <h3>🎓 Study Resources</h3>
+      <p>Find academic resources for your semester preparation.</p>
+    </div>
+    <div class="resource-card" data-res="Student Corner">
+      <h3>📅 Student Corner</h3>
+      <p>Stay organised with your academic schedule and reminders.</p>
+    </div>
+    <div class="resource-card" data-res="Book Finder">
+      <h3>🔎 Book Finder</h3>
+      <p>Search for books by title, author or subject.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="whySection">
+    <div class="section-head"><h2>Why COLVEXA?</h2></div>
+    <div class="why-box">
+      <p>One clean place for college notes, quick search, and everyday study essentials—built to load fast on mobile.</p>
+    </div>
+  </section>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="close-btn" type="button" id="closeModal" aria-label="Close modal">&times;</button>
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const SUBJECTS = {
+      "Mathematics": [
+        "Module I: Calculus of a Single Variable",
+        "Module II: Calculus of Several Variables",
+        "Module III: Multiple Integrals",
+        "Module IV: Matrices and Linear Algebra"
+      ],
+      "Physics": [
+        "Module I: Oscillations and Waves",
+        "Module II: Wave Optics",
+        "Module III: Electromagnetism",
+        "Module IV: Quantum Physics",
+        "Module V: Solid-State and Modern Physics"
+      ],
+      "Chemistry": [
+        "Module I: Atomic and Molecular Structure",
+        "Module II: Thermodynamics, Equilibrium and Kinetics",
+        "Module III: Electrochemistry and Corrosion",
+        "Module IV: Engineering Materials and Water",
+        "Module V: Instrumental Methods of Analysis"
+      ],
+      "Basic Electrical Engineering": [
+        "Module I: Basics of Electrical Wiring and Safety",
+        "Module II: Direct-Current Circuits",
+        "Module III: Alternating-Current Circuits",
+        "Module IV: Transformers and Rotating Machines",
+        "Module V: Semiconductor Fundamentals and Diode Applications",
+        "Module VI: Transistors and Operational Amplifiers"
+      ],
+      "English": [
+        "Technical Writing",
+        "Grammar & Comprehension",
+        "Communication Skills"
+      ]
+    };
+
+    const COLLEGE_BOOK_SUBJECTS = [
+      {
+        key: "Mathematics",
+        label: "Mathematics",
+        books: [
+          "Higher Engineering Mathematics — B.S. Grewal",
+          "Advanced Engineering Mathematics — Erwin Kreyszig"
+        ]
+      },
+      {
+        key: "Physics",
+        label: "Physics",
+        books: [
+          "Concepts of Modern Physics — Arthur Beiser",
+          "Engineering Physics — Malik & Singh"
+        ]
+      },
+      {
+        key: "Chemistry",
+        label: "Chemistry",
+        books: [
+          "Engineering Chemistry — Jain & Jain",
+          "Physical Chemistry — P.W. Atkins"
+        ]
+      },
+      {
+        key: "English",
+        label: "English",
+        books: [
+          "Technical Communication — Meenakshi Raman & Sangeeta Sharma",
+          "Practical English Usage — Michael Swan"
+        ]
+      },
+      {
+        key: "IndCons",
+        label: "IndCons",
+        books: [
+          "Introduction to the Constitution of India — D.D. Basu",
+          "Indian Constitution at Work — NCERT Reference"
+        ]
+      }
+    ];
+
+    const RESOURCES = {
+      "Stationery": ["A4 Summary Sheets", "Exam Pens & Lab Files"],
+      "Study Resources": ["Syllabus Checklist", "Previous Year Question Papers"],
+      "Student Corner": ["Weekly Lecture Timetable", "Lab Submission Tracker"],
+      "Book Finder": ["Browse Math Reference Books", "Browse Electrical Lab Manuals"]
+    };
+
+    const STORAGE_KEY = "colvexa_completed_days_v1";
+    const completedDays = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const searchInput = document.getElementById("searchInput");
+    const noResults = document.getElementById("noResults");
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedDays]));
+    }
+
+    function filterCards() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      document.querySelectorAll("#notesCards .card").forEach(card => {
+        const subject = card.dataset.subject;
+        const modules = SUBJECTS[subject] || [];
+        const match = !q ||
+          subject.toLowerCase().includes(q) ||
+          modules.some(m => m.toLowerCase().includes(q));
+        card.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+      noResults.style.display = visible === 0 ? "block" : "none";
+    }
+
+    function renderCollegeBooksModal() {
+      modalTitle.textContent = "College Books";
+      modalBody.innerHTML = `
+        <div class="book-boxes">
+          ${COLLEGE_BOOK_SUBJECTS.map((item, idx) => `
+            <button class="book-box" type="button" data-book-idx="${idx}">
+              <span>${item.label}</span>
+              <span>→</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+
+      modalBody.querySelectorAll(".book-box").forEach(btn => {
+        btn.onclick = () => renderCollegeBookSubject(Number(btn.dataset.bookIdx));
+      });
+    }
+
+    function renderCollegeBookSubject(idx) {
+      const item = COLLEGE_BOOK_SUBJECTS[idx];
+      modalTitle.textContent = `${item.label} Books`;
+      modalBody.innerHTML = `
+        <button class="back-btn" type="button" id="backToCollegeBooks">← Back to College Books</button>
+        <div class="book-boxes">
+          ${item.books.map(book => `<div class="book-item">${book}</div>`).join("")}
+        </div>
+      `;
+      document.getElementById("backToCollegeBooks").onclick = renderCollegeBooksModal;
+    }
+
+    function renderResourceModal(title) {
+      modalTitle.textContent = title;
+      const items = RESOURCES[title] || ["Coming soon"];
+      modalBody.innerHTML = `<ul class="topic-list">${
+        items.map(item => `<li><button class="topic-btn" type="button">${item}</button></li>`).join("")
+      }</ul>`;
+    }
+
+    function renderModules(subject) {
+      modalTitle.textContent = subject;
+      const modules = SUBJECTS[subject] || ["Notes coming soon"];
+      modalBody.innerHTML = `<ul class="topic-list">${
+        modules.map((mod, idx) =>
+          `<li><button class="topic-btn" type="button" data-idx="${idx}">${mod}</button></li>`
+        ).join("")
+      }</ul>`;
+
+      modalBody.querySelectorAll(".topic-btn").forEach(btn => {
+        btn.onclick = () => renderDays(subject, Number(btn.dataset.idx));
+      });
+    }
+
+    function renderDays(subject, moduleIdx, selectedDay = 1) {
+      const moduleName = SUBJECTS[subject][moduleIdx];
+      modalTitle.textContent = moduleName;
+
+      const dayBoxes = Array.from({ length: 10 }, (_, i) => {
+        const day = i + 1;
+        const key = `${subject}::${moduleIdx}::${day}`;
+        const isDone = completedDays.has(key);
+        const isActive = day === selectedDay;
+        return `
+          <button class="day-box ${isActive ? "active-day" : ""}" type="button" data-day="${day}">
+            <span>Day ${day}</span>
+            <span>${isDone ? "✓" : ""}</span>
+          </button>`;
+      }).join("");
+
+      const activeKey = `${subject}::${moduleIdx}::${selectedDay}`;
+      const activeDone = completedDays.has(activeKey);
+
+      modalBody.innerHTML = `
+        <button class="back-btn" type="button" id="backToModules">← Back to Modules</button>
+        <div class="days-grid">${dayBoxes}</div>
+        <div class="day-panel">
+          <p><strong>Day ${selectedDay} Study Slot:</strong> Review key definitions, core derivations, and 2–3 exam-style problems for <em>${moduleName}</em>.</p>
+          <button class="btn-done" type="button" id="toggleDone">
+            ${activeDone ? "Mark as Incomplete" : "Mark Day as Completed"}
+          </button>
+        </div>
+      `;
+
+      document.getElementById("backToModules").onclick = () => renderModules(subject);
+
+      modalBody.querySelectorAll(".day-box").forEach(box => {
+        box.onclick = () => renderDays(subject, moduleIdx, Number(box.dataset.day));
+      });
+
+      document.getElementById("toggleDone").onclick = () => {
+        if (completedDays.has(activeKey)) completedDays.delete(activeKey);
+        else completedDays.add(activeKey);
+        saveProgress();
+        renderDays(subject, moduleIdx, selectedDay);
+      };
+    }
+
+    function openSubjectModal(subject) {
+      renderModules(subject);
+      modal.classList.add("open");
+    }
+
+    function openResourceModal(res) {
+      if (res === "College Books") {
+        renderCollegeBooksModal();
+      } else {
+        renderResourceModal(res);
+      }
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    document.getElementById("exploreBtn").onclick = () =>
+      document.getElementById("notesSection").scrollIntoView({ behavior: "smooth" });
+
+    document.getElementById("searchForm").onsubmit = (e) => {
+      e.preventDefault();
+      filterCards();
+      document.getElementById("notesSection").scrollIntoView({ behavior: "smooth" });
+    };
+    searchInput.oninput = filterCards;
+
+    document.querySelectorAll("#notesCards .btn-view").forEach(btn => {
+      btn.onclick = () => openSubjectModal(btn.closest(".card").dataset.subject);
+    });
+
+    document.querySelectorAll(".resource-card").forEach(card => {
+      card.onclick = () => {
+        if (card.dataset.res === "Class Notes") {
+          document.getElementById("notesSection").scrollIntoView({ behavior: "smooth" });
+        } else {
+          openResourceModal(card.dataset.res);
+        }
+      };
+    });
+
+    document.getElementById("closeModal").onclick = closeModal;
+    modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+  </script>
+</body>
+</html>
